@@ -1,0 +1,121 @@
+import javax.swing.*; 
+import java.awt.*;    
+
+public class LoginPage {
+
+    public static void main(String[] args) {
+        // --- 1. Creating the main Window (JFrame) ---
+        JFrame frame = new JFrame("PERSA - Create Account"); // Creates a new window
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Close app when window is closed
+        frame.setSize(800, 600); // Set the default size of the window (width, height)
+        frame.setResizable(false); // Stop the window from being resized for a fixed design
+
+        // --- 2. Creating the main Panel to split the screen ---
+        // A GridLayout(1, 2) creates a grid with 1 row and 2 columns (left and right).
+        JPanel mainPanel = new JPanel(new GridLayout(1, 2));
+
+
+        // --- 3. Creating the Left Panel (The Blue Part) ---
+        JPanel leftPanel = new JPanel();
+        leftPanel.setBackground(new Color(0, 102, 204)); // Set the blue background color
+        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS)); // Stack elements vertically (Y-axis)
+        leftPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50)); // Add padding around the edges
+
+        // Creating and adding the 'PERSA' logo text
+        JLabel logoLabel = new JLabel("PERSA");
+        logoLabel.setForeground(Color.WHITE); // Set text color to white
+        logoLabel.setFont(new Font("Arial", Font.BOLD, 40)); // Set font: Name, Style, Size
+        logoLabel.setAlignmentX(Component.LEFT_ALIGNMENT); // Align text to the left
+        leftPanel.add(logoLabel); // Add the label to the panel
+        leftPanel.add(Box.createVerticalStrut(200)); // Add vertical space/gap of 200 pixels
+
+        // Creating the feature list title text
+        JLabel titleLabelLeft = new JLabel("Comienza a usar Persa");
+        titleLabelLeft.setForeground(Color.WHITE);
+        titleLabelLeft.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabelLeft.setAlignmentX(Component.LEFT_ALIGNMENT);
+        leftPanel.add(titleLabelLeft);
+        leftPanel.add(Box.createVerticalStrut(20)); // Space between title and list
+
+        // Creating individual labels for the feature list
+        // Note: For actual checkmarks, you would need to load image icons, which is more advanced.
+        JLabel feature1 = new JLabel("✔ Periodo gratuito de 15 días");
+        feature1.setForeground(Color.WHITE);
+        feature1.setFont(new Font("Arial", Font.PLAIN, 16));
+        leftPanel.add(feature1);
+
+        JLabel feature2 = new JLabel("✔ Empezarás a usarlo en cuestión de minutos");
+        feature2.setForeground(Color.WHITE);
+        feature2.setFont(new Font("Arial", Font.PLAIN, 16));
+        leftPanel.add(feature2);
+
+        JLabel feature3 = new JLabel("✔ Pruebe todas nuestras características pagas");
+        feature3.setForeground(Color.WHITE);
+        feature3.setFont(new Font("Arial", Font.PLAIN, 16));
+        leftPanel.add(feature3);
+
+
+        // --- 4. Creating the Right Panel (The White Part) ---
+        JPanel rightPanel = new JPanel();
+        rightPanel.setBackground(Color.WHITE); // Set background to white
+        rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS)); // Stack elements vertically (Y-axis)
+        rightPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50)); // Add padding
+
+        // Title text for the right panel
+        JLabel titleLabelRight = new JLabel("Crea tu cuenta gratuita");
+        titleLabelRight.setFont(new Font("Arial", Font.BOLD, 30));
+        titleLabelRight.setAlignmentX(Component.LEFT_ALIGNMENT);
+        rightPanel.add(titleLabelRight);
+        rightPanel.add(Box.createVerticalStrut(30)); // Large space after title
+
+        // --- 5. Creating Input Fields (Simplified) ---
+        // Creating the label for the first field
+        JLabel nameLabel = new JLabel("Nombre o empresa");
+        nameLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        rightPanel.add(nameLabel);
+        
+        // Creating the first input text box (JTextField)
+        JTextField nameField = new JTextField(20); // 20 is the default visible width
+        nameField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40)); // Allow it to expand horizontally, fixed height
+        rightPanel.add(nameField);
+        rightPanel.add(Box.createVerticalStrut(15)); // Space before next field
+
+        // Field 2: Email
+        JLabel emailLabel = new JLabel("Correo Electrónico");
+        emailLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        rightPanel.add(emailLabel);
+        JTextField emailField = new JTextField(20);
+        emailField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        rightPanel.add(emailField);
+        rightPanel.add(Box.createVerticalStrut(15));
+
+        // Field 3: Password
+        JLabel passwordLabel = new JLabel("Crea una contraseña");
+        passwordLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        rightPanel.add(passwordLabel);
+        
+        // Creating the password box (JPasswordField) which hides the typed text
+        JPasswordField passwordField = new JPasswordField(20);
+        passwordField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        rightPanel.add(passwordField);
+        rightPanel.add(Box.createVerticalStrut(25)); // Space before button
+
+        // --- 6. Creating the Main Action Button ---
+        JButton createButton = new JButton("Crear cuenta");
+        createButton.setBackground(new Color(0, 102, 204)); // Blue color
+        createButton.setForeground(Color.WHITE); // White text
+        createButton.setFont(new Font("Arial", Font.BOLD, 18));
+        createButton.setPreferredSize(new Dimension(200, 50)); // Set preferred size
+        createButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50)); // Expand horizontally, fixed height
+        createButton.setFocusPainted(false); // Remove the outline when clicked
+        rightPanel.add(createButton);
+
+
+        // --- 7. Assembly and Launch ---
+        mainPanel.add(leftPanel); // Add left panel to main panel
+        mainPanel.add(rightPanel); // Add right panel to main panel
+
+        frame.add(mainPanel); // Add main panel to the window frame
+        frame.setVisible(true); // Make the window visible
+    }
+}

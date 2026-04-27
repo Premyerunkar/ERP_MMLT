@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController"
+      prefHeight="800.0" prefWidth="1200.0" spacing="30.0" styleClass="login-container">
+   <children>
+      <HBox alignment="CENTER" spacing="20.0">
+         <children>
+            <VBox alignment="CENTER_LEFT" spacing="15.0">
+               <children>
+                  <Label styleClass="logo-title" text="FinSys ERP" />
+                  <Label styleClass="logo-subtitle" text="Enterprise Resource Planning System" />
+               </children>
+            </VBox>
+            <ImageView fx:id="logoImage" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-image" />
+         </children>
+      </HBox>
+      
+      <VBox alignment="CENTER" spacing="25.0" styleClass="login-form-container">
+         <children>
+            <Label styleClass="form-title" text="Authentication Required" />
+            <GridPane hgap="20.0" styleClass="auth-grid" vgap="15.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="200.0" minWidth="10.0" prefWidth="150.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="300.0" minWidth="10.0" prefWidth="250.0" />
+               </columnConstraints>
+               <children>
+                  <Label text="Company Code:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label" />
+                  <TextField fx:id="companyCodeField" promptText="Enter Company Code (e.g., COMP001)" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="auth-field" />
+                  
+                  <Label text="Financial Year:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label" />
+                  <ComboBox fx:id="financialYearCombo" promptText="Select Financial Year" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="auth-field" />
+                  
+                  <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label" />
+                  <TextField fx:id="usernameField" promptText="Enter Username" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="auth-field" />
+                  
+                  <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label" />
+                  <PasswordField fx:id="passwordField" promptText="Enter Password" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="auth-field" />
+               </children>
+            </GridPane>
+            
+            <Button fx:id="loginButton" onAction="#handleLogin" styleClass="login-button" text="Authenticate &amp; Login" />
+            
+            <Label styleClass="demo-info" text="Demo Credentials: COMP001 | 2024-25 | admin | admin123" />
+         </children>
+      </VBox>
+      
+      <HBox alignment="BOTTOM_CENTER">
+         <Label styleClass="footer-text" text="© 2024 FinSys ERP. All Rights Reserved | Version 1.0 Prototype" />
+      </HBox>
+   </children>
+</VBox>

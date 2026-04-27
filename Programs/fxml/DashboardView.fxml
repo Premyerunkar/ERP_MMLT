@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController"
+            styleClass="main-container">
+   <top>
+      <VBox spacing="0.0">
+         <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="header-bar">
+            <children>
+               <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" styleClass="header-logo" />
+               <Label styleClass="header-title" text="FinSys ERP Dashboard" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label fx:id="companyLabel" styleClass="header-info" text="COMP001 - ABC Manufacturing Ltd" />
+               <Label fx:id="userLabel" styleClass="header-info" text="Welcome, Admin" />
+               <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="header-button" text="Logout" />
+            </children>
+         </HBox>
+         <Separator styleClass="divider" />
+      </VBox>
+   </top>
+   
+   <left>
+      <VBox spacing="0.0" styleClass="sidebar">
+         <ScrollPane fitToHeight="true" fitToWidth="true">
+            <VBox fx:id="menuContainer" spacing="5.0" />
+         </ScrollPane>
+      </VBox>
+   </left>
+   
+   <center>
+      <StackPane fx:id="contentArea" styleClass="content-area">
+         <Label styleClass="welcome-label" text="Welcome to FinSys ERP Dashboard&#10;Select a module from the left sidebar to begin." />
+      </StackPane>
+   </center>
+</BorderPane>

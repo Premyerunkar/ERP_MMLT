@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CompanySelectionController"
+            styleClass="main-container">
+   <top>
+      <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+         <Label styleClass="page-title" text="Select Company Location" />
+         <Separator styleClass="divider" />
+      </VBox>
+   </top>
+   
+   <center>
+      <ScrollPane fitToHeight="true" fitToWidth="true">
+         <VBox fx:id="companyList" spacing="20.0" styleClass="company-grid">
+            <!-- Companies will be populated dynamically -->
+         </VBox>
+      </ScrollPane>
+   </center>
+   
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="15.0">
+         <Button fx:id="backButton" onAction="#handleBack" styleClass="secondary-button" text="? Back" />
+         <Button fx:id="refreshButton" onAction="#handleRefresh" styleClass="secondary-button" text="?? Refresh" />
+      </HBox>
+   </bottom>
+</BorderPane>
